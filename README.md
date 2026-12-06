@@ -1,3 +1,5 @@
+# Описание сущностей
+
 В качестве source приняты две таблицы: transactions и customers.
 
 transactions:
