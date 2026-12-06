@@ -24,7 +24,7 @@ models:
       - name: merchant_id
         description: "ID получателя. Может быть NULL. В дальнешем идет по своему DAG [int_transactions_quarantine]"
           
-  - name: fct_orders
+  - name: fct_transactions
     description: "Таблица фактов транзакций с подставленными именами получателя и отправителя"
     columns:
       - name: transaction_id
@@ -44,7 +44,7 @@ models:
           - not_null
           
   - name: mart_daily_revenue
-    description: "Таблица представляющая сумму денежного потока по дням"
+    description: "Таблица представляющая сумму денежного потока по дням. Делается из fct_transactions"
     columns:
       - name: transaction_time
         description: "День измерения"

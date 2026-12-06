@@ -33,7 +33,9 @@ customers:
   - stg_customers - приведенная таблица из source.
     - customer_id проверяется на уникальность здесь.
 - fct:
-  - fct_orders - результат join. По сути просто подставлены имена пользователей вместо id в stg_transactions.
+  - fct_transactions - результат join. По сути просто подставлены имена пользователей вместо id в stg_transactions.
+    - transaction_id - проверяется на уникальность здесь тоже, но, наверно, это избыточно, так это результат двух join с stg_customers по уникальному полю stg_customers.customer_id.
+- fct_transactions_incr - fct_transactions, но с материализацией в виде инкрементации. unique_key = 'transaction_id', strategy='merge'. Через predicates и условие инкрементации merge сравнение реализовано для записей в диапазоне max(transaction_time) - 7 days.
     - transaction_id - проверяется на уникальность здесь тоже, но, наверно, это избыточно, так это результат двух join с stg_customers по уникальному полю stg_customers.customer_id.
 - int:
   - int_transactions_quarantine - таблица карантина транзакций, где либо account_id OR merchant_id = NULL,																		либо account_id OR merchant_id NOT IN stg_customers.customer_id
