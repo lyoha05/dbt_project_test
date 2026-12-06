@@ -1,0 +1,33 @@
+
+version: 2
+
+sources:
+  - name: initial_data
+    database: learning
+    schema: dbt
+    tables:
+    
+      - name: customers
+        description: "Таблица пользователей банка"
+        columns:
+            - name: customer_id
+              description: "Уникальный ID пользователя"
+              data_tests:
+                - not_null
+            - name: joined_on
+              description: "Время, в которое пользователь присоединился"
+              
+      - name: transactions
+        description: "Таблица транзакций"
+        
+        columns:
+          - name: transaction_id
+            description: "Уникальный код транзакции"
+            data_tests:
+                - not_null
+          - name: account_id
+            description: "Уникальный ID пользователя"     
+            
+          - name: posted_at
+            description: "Время, в которое была оформлена транзакция"               
+       

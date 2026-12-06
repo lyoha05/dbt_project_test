@@ -1,0 +1,56 @@
+
+version: 2
+
+
+models:
+  - name: stg_customers
+    description: "Таблица пользователей банка слоя stage"
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_transactions
+    description: "Таблица транзакций банка слоя stage"
+    columns:
+      - name: transaction_id
+        description: "ID транзакции, должно быть уникальным"
+        data_tests:
+          - unique
+          - not_null
+      - name: account_id
+        description: "ID отправителя. Может быть NULL. В дальнешем идет по своему DAG [int_transactions_quarantine]"
+      - name: merchant_id
+        description: "ID получателя. Может быть NULL. В дальнешем идет по своему DAG [int_transactions_quarantine]"
+          
+  - name: fct_orders
+    description: "Таблица фактов транзакций с подставленными именами получателя и отправителя"
+    columns:
+      - name: transaction_id
+        description: "ID транзакции, должно быть уникальным"
+        data_tests:
+          - unique
+          - not_null
+          
+  - name: int_transactions_quarantine
+    description: "Таблица карантина транзакций, которая пополняется при условии отсутствия отправителя или получателя в самой
+                   записи транзакции или в таблице stg_customers"
+    columns:
+      - name: transaction_id
+        description: "ID транзакции, должно быть уникальным"
+        data_tests:
+          - unique
+          - not_null
+          
+  - name: mart_daily_revenue
+    description: "Таблица представляющая сумму денежного потока по дням"
+    columns:
+      - name: transaction_time
+        description: "День измерения"
+        data_tests:
+          - not_null
+      - name: daily_revenue
+        description: "Сумму денежного потока"
+        data_tests:
+          - not_null
