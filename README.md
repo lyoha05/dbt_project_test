@@ -35,7 +35,7 @@ customers:
 - fct:
   - fct_transactions - результат join. По сути просто подставлены имена пользователей вместо id в stg_transactions.
     - transaction_id - проверяется на уникальность здесь тоже, но, наверно, это избыточно, так это результат двух join с stg_customers по уникальному полю stg_customers.customer_id.
-- fct_transactions_incr - fct_transactions, но с материализацией в виде инкрементации. unique_key = 'transaction_id', strategy='merge'. Через predicates и условие инкрементации merge сравнение реализовано для записей в диапазоне max(transaction_time) - 7 days.
+  - fct_transactions_incr - fct_transactions, но с материализацией в виде инкрементации. unique_key = 'transaction_id', strategy='merge'. Через predicates и условие инкрементации merge сравнение реализовано для записей в диапазоне max(transaction_time) - 7 days.
     - transaction_id - проверяется на уникальность здесь тоже, но, наверно, это избыточно, так это результат двух join с stg_customers по уникальному полю stg_customers.customer_id.
 - int:
   - int_transactions_quarantine - таблица карантина транзакций, где либо account_id OR merchant_id = NULL,																		либо account_id OR merchant_id NOT IN stg_customers.customer_id
@@ -43,3 +43,8 @@ customers:
 - mart:
   - mart_daily_revenue - таблица суммарного потоко денег за день.
     - transaction_time и daily_revenue проверяются на NOT NULL.
+Тесты:
+- incr_with_table_compare - тест, который проверяет, что таблицы fct_transactions и fct_transactions_incr полностью совпадают.
+
+# DBT DAG
+![dbt DAG](!DAG.JPG)

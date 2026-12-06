@@ -1,0 +1,52 @@
+(venv) PS D:\!DE\dbt\ment_dbt\ment_dbt> dbt build
+19:20:52  Running with dbt=1.12.5
+19:20:53  Registered adapter: postgres=1.11.0
+19:20:54  Found 13 data tests, 6 models, 2 sources, 477 macros
+19:20:54
+19:20:54  Concurrency: 4 threads (target='dev')
+19:20:54
+19:20:54  1 of 19 START test source_not_null_initial_data_customers_customer_id .......... [RUN]
+19:20:54  2 of 19 START test source_not_null_initial_data_transactions_transaction_id .... [RUN]
+19:20:54  1 of 19 PASS source_not_null_initial_data_customers_customer_id ................ [PASS in 0.09s]
+19:20:54  3 of 19 START sql table model dbt.stg_customers ................................ [RUN]
+19:20:54  2 of 19 PASS source_not_null_initial_data_transactions_transaction_id .......... [PASS in 0.12s]
+19:20:54  4 of 19 START sql table model dbt.stg_transactions ............................. [RUN]
+19:20:54  3 of 19 OK created sql table model dbt.stg_customers ........................... [SELECT 9000 in 0.21s]
+19:20:54  5 of 19 START test not_null_stg_customers_customer_id .......................... [RUN]
+19:20:54  6 of 19 START test unique_stg_customers_customer_id ............................ [RUN]
+19:20:54  5 of 19 PASS not_null_stg_customers_customer_id ................................ [PASS in 0.05s]
+19:20:54  6 of 19 PASS unique_stg_customers_customer_id .................................. [PASS in 0.05s]
+19:20:55  4 of 19 OK created sql table model dbt.stg_transactions ........................ [SELECT 320000 in 0.83s]
+19:20:55  7 of 19 START test not_null_stg_transactions_transaction_id .................... [RUN]
+19:20:55  8 of 19 START test unique_stg_transactions_transaction_id ...................... [RUN]
+19:20:55  7 of 19 PASS not_null_stg_transactions_transaction_id .......................... [PASS in 0.07s]
+19:20:55  8 of 19 PASS unique_stg_transactions_transaction_id ............................ [PASS in 0.27s]
+19:20:55  9 of 19 START sql table model dbt.fct_transactions ............................. [RUN]
+19:20:55  10 of 19 START sql incremental model dbt.fct_transactions_incr ................. [RUN]
+19:20:55  11 of 19 START sql table model dbt.int_transactions_quarantine ................. [RUN]
+19:20:56  10 of 19 OK created sql incremental model dbt.fct_transactions_incr ............ [MERGE 2564 in 0.84s]
+19:20:56  11 of 19 OK created sql table model dbt.int_transactions_quarantine ............ [SELECT 146954 in 0.92s]
+19:20:56  12 of 19 START test not_null_int_transactions_quarantine_transaction_id ........ [RUN]
+19:20:56  13 of 19 START test unique_int_transactions_quarantine_transaction_id .......... [RUN]
+19:20:56  12 of 19 PASS not_null_int_transactions_quarantine_transaction_id .............. [PASS in 0.06s]
+19:20:56  13 of 19 PASS unique_int_transactions_quarantine_transaction_id ................ [PASS in 0.14s]
+19:20:56  9 of 19 OK created sql table model dbt.fct_transactions ........................ [SELECT 173046 in 1.26s]
+19:20:56  14 of 19 START test incr_with_table_compare .................................... [RUN]
+19:20:56  15 of 19 START test not_null_fct_transactions_transaction_id ................... [RUN]
+19:20:56  16 of 19 START test unique_fct_transactions_transaction_id ..................... [RUN]
+19:20:57  15 of 19 PASS not_null_fct_transactions_transaction_id ......................... [PASS in 0.08s]
+19:20:57  16 of 19 PASS unique_fct_transactions_transaction_id ........................... [PASS in 0.16s]
+19:20:57  17 of 19 START sql table model dbt.mart_daily_revenue .......................... [RUN]
+19:20:57  17 of 19 OK created sql table model dbt.mart_daily_revenue ..................... [SELECT 731 in 0.12s]
+19:20:57  18 of 19 START test not_null_mart_daily_revenue_daily_revenue .................. [RUN]
+19:20:57  19 of 19 START test not_null_mart_daily_revenue_transaction_time ............... [RUN]
+19:20:57  18 of 19 PASS not_null_mart_daily_revenue_daily_revenue ........................ [PASS in 0.05s]
+19:20:57  19 of 19 PASS not_null_mart_daily_revenue_transaction_time ..................... [PASS in 0.05s]
+19:20:57  14 of 19 PASS incr_with_table_compare .......................................... [PASS in 0.91s]
+19:20:57
+19:20:57  Finished running 1 incremental model, 5 table models, 13 data tests in 0 hours 0 minutes and 3.67 seconds (3.67s).
+19:20:57
+19:20:57  Completed successfully
+19:20:57
+19:20:57  Done. PASS=19 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=19
+(venv) PS D:\!DE\dbt\ment_dbt\ment_dbt>
